@@ -34,3 +34,16 @@ ProyectoVehiculos/
 ├── src/main/resources/ # Configuración de aplicación e interfaces HTML
 ├── gestion_vehiculos_db.sql  # Script de estructura de la base de datos SQL
 └── pom.xml             # Dependencias Maven
+
+Ejecución Local
+Clonar el repositorio:
+
+git clone [https://github.com/pafloreze-ux/ProyectoVehiculos.git](https://github.com/pafloreze-ux/ProyectoVehiculos.git)
+cd ProyectoVehiculos
+Base de datos: Ejecuta el script gestion_vehiculos_db.sql en tu motor SQL local y configura las credenciales en src/main/resources/application.properties.
+
+Levantar el servidor:
+./mvnw spring-boot:run
+Autora:
+Paula Andrea Flórez Espinosa
+Estudiante de Ingeniería de Sistemas — Universidad del Tolima
