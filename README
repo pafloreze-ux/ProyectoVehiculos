@@ -1,7 +1,36 @@
-# Proyecto Vehículos - CONVOCATORIA
+Sistema de Gestión de Vehículos, Trayectos y Documentación
 
-## Integrantes del CIPA:
-* Paula Andrea Florez Espinosa
-* Daniel Trujillo Gonzalez
-* Bryan Andres Vanegas Gonzalez
-* Manuel Alejandro Riaño Martinez
+Aplicación web desarrollada con Java y Spring Boot para la administración integral de vehículos, conductores, documentación asociada y seguimiento de trayectos,
+incluyendo autenticación segura mediante JWT e interfaz HTML para la visualización de ubicaciones.
+
+
+Tecnologías y Arquitectura
+
+* Backend: Java, Spring Boot, Spring Web (APIs REST)
+* Seguridad: Spring Security + JSON Web Tokens (JWT)
+* Persistencia y Base de Datos: Spring Data JPA, SQL (`gestion_vehiculos_db.sql`)
+* Frontend / Vistas: HTML5 (visualización de ubicaciones y trayectos)
+* Gestión de Dependencias: Maven (`pom.xml`)
+* Arquitectura: Patrón en capas (`Controller`, `Service`, `Repository`, `Model`, `DTO`) y tareas programadas (`ScheduledTasks`)
+
+
+ Módulos y Funcionalidades Principales
+
+* Autenticación y Seguridad (`AuthController`, `WebSecurityConfig`): Inicio de sesión de usuarios y protección de rutas mediante filtros y tokens JWT.
+* Gestión de Vehículos y Conductores (`VehiculoController`): Registro, consulta y asociación entre vehículos y conductores con llaves compuestas.
+* Control y Cargue de Trayectos (`TrayectoController`, `CargueTrayectoController`): Registro de rutas, procesamiento de trayectos temporales mediante tareas programadas (`ScheduledTasks`) y visualización de ubicaciones en interfaz HTML.
+* Gestión Documental (`VehiculoDocumentoController`, `DocumentoParametricoController`): Administración de documentos paramétricos y generación/consulta de soporte documental en formato PDF (`DocumentoPdfDTO`).
+
+ Estructura del Proyecto
+
+ProyectoVehiculos/
+├── src/main/java/com/proyecto/vehiculos/
+│   ├── controller/     # Controladores REST (Auth, Vehículo, Trayecto, Documentos)
+│   ├── dto/            # Objetos de transferencia de datos (Registro, Respuesta, PDF)
+│   ├── model/          # Entidades JPA y llaves compuestas (PK)
+│   ├── repository/     # Interfaces Spring Data JPA
+│   ├── service/        # Lógica de negocio y tareas programadas (ScheduledTasks)
+│   └── security/       # Configuración de Spring Security y filtros JWT
+├── src/main/resources/ # Configuración de aplicación e interfaces HTML
+├── gestion_vehiculos_db.sql  # Script de estructura de la base de datos SQL
+└── pom.xml             # Dependencias Maven
